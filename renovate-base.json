@@ -1,10 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-inherited-schema.json",
   "extends": ["config:best-practices"],
-
   "timezone": "Europe/Berlin",
   "schedule": ["after 5am and before 5pm on Friday"],
-
   "prCreation": "approval",
   "prConcurrentLimit": 5,
   "branchConcurrentLimit": 0,
@@ -12,14 +10,11 @@
   "vulnerabilityAlerts": {
     "prCreation": "approval"
   },
-
   "labels": ["type: dependencies"],
   "commitMessagePrefix": "chore:",
-
   "lockFileMaintenance": {
     "enabled": false
   },
-
   "packageRules": [
     {
       "description": "Rule for waiting time after release of new package versions (valid for all ecosystems)",
