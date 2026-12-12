@@ -17,28 +17,28 @@
   },
   "packageRules": [
     {
-      "description": "Rule for waiting time after release of new package versions (valid for all ecosystems)",
+      "description": "Rule to wait 7 days after release before proposing updates (all ecosystems; overrides npm's 3-day default from best-practices)",
       "matchUpdateTypes": ["major", "minor", "patch"],
       "minimumReleaseAge": "7 days"
     },
     {
-      "description": "Allow devDependencies a longer period without release before flagging as abandoned",
+      "description": "Rule to flag devDependencies as abandoned only after 36 months without release (preset default: 1 year)",
       "matchDepTypes": ["devDependencies"],
       "abandonmentThreshold": "36 months"
     },
     {
-      "description": "No abandonment threshold for type definitions",
+      "description": "Rule to exempt `@types/*` from abandonment flagging (must stay after the devDependencies rule)",
       "matchPackageNames": ["@types/*"],
       "abandonmentThreshold": null
     },
     {
-      "description": "Rule to skip pinned versions of own shared reusable workflows",
+      "description": "Rule to disable digest pinning for own shared reusable workflows",
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["jfandy1982/shared-github-workflows"],
       "pinDigests": false
     },
     {
-      "description": "Commonly used DevDependencies: PR creation but no Auto-Merge",
+      "description": "Rule to create PRs immediately (no approval) for minor/patch updates of shared tooling",
       "matchPackageNames": [
         "@commitlint/cli",
         "@commitlint/config-conventional",
