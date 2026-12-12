@@ -18,7 +18,7 @@
   "packageRules": [
     {
       "description": "Rule to wait 7 days after release before proposing updates (all ecosystems; overrides npm's 3-day default from best-practices)",
-      "matchUpdateTypes": ["major", "minor", "patch"],
+      "matchUpdateTypes": ["major", "minor", "patch", "digest"],
       "minimumReleaseAge": "7 days"
     },
     {
