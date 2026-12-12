@@ -22,6 +22,16 @@
       "minimumReleaseAge": "7 days"
     },
     {
+      "description": "Allow devDependencies a longer period without release before flagging as abandoned",
+      "matchDepTypes": ["devDependencies"],
+      "abandonmentThreshold": "36 months"
+    },
+    {
+      "description": "No abandonment threshold for type definitions",
+      "matchPackageNames": ["@types/*"],
+      "abandonmentThreshold": null
+    },
+    {
       "description": "Rule to skip pinned versions of own shared reusable workflows",
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["jfandy1982/shared-github-workflows"],
